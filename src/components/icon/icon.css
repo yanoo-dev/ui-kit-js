@@ -1,0 +1,103 @@
+/* 기본 = 24px. 모양은 이름 modifier 의 --icon-url 이 정한다 */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  vertical-align: middle;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+
+/* size — xs 16 · sm 18 · base 24 · lg 32 · xl 40 · 2xl 48 */
+.icon-xs {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-sm {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-lg {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-xl {
+  width: 40px;
+  height: 40px;
+}
+
+.icon-2xl {
+  width: 48px;
+  height: 48px;
+}
+
+/* 이름 — 기본은 public/icons 의 SVG. 소비 프로젝트가 --icon-<이름> 을 주면 그걸 쓴다 */
+.icon-download {
+  --icon-url: var(--icon-download, url("../../../public/icons/download.svg"));
+}
+
+.icon-left {
+  --icon-url: var(--icon-left, url("../../../public/icons/left.svg"));
+}
+
+.icon-right {
+  --icon-url: var(--icon-right, url("../../../public/icons/right.svg"));
+}
+
+.icon-down {
+  --icon-url: var(--icon-down, url("../../../public/icons/down.svg"));
+}
+
+.icon-exit {
+  --icon-url: var(--icon-exit, url("../../../public/icons/exit.svg"));
+}
+
+.icon-check {
+  --icon-url: var(--icon-check, url("../../../public/icons/check.svg"));
+}
+
+.icon-search {
+  --icon-url: var(--icon-search, url("../../../public/icons/search.svg"));
+}
+
+.icon-list {
+  --icon-url: var(--icon-list, url("../../../public/icons/list.svg"));
+}
+
+.icon-grid {
+  --icon-url: var(--icon-grid, url("../../../public/icons/grid.svg"));
+}
+
+.icon-calendar {
+  --icon-url: var(--icon-calendar, url("../../../public/icons/calendar.svg"));
+}
+
+.icon-empty {
+  --icon-url: var(--icon-empty, url("../../../public/icons/empty.svg"));
+}
+
+.icon-reset {
+  --icon-url: var(--icon-reset, url("../../../public/icons/reset.svg"));
+}
+
+/* 상태 — 속이 찬 원. 글리프는 뚫려 있어 뒤 배경색이 비친다 */
+.icon-info {
+  --icon-url: var(--icon-info, url("../../../public/icons/info.svg"));
+}
+
+.icon-success {
+  --icon-url: var(--icon-success, url("../../../public/icons/success.svg"));
+}
+
+.icon-warning {
+  --icon-url: var(--icon-warning, url("../../../public/icons/warning.svg"));
+}
+
+.icon-error {
+  --icon-url: var(--icon-error, url("../../../public/icons/error.svg"));
+}

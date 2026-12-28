@@ -1,0 +1,1 @@
+(function(){window.UiKit={init:(e=document)=>{}},document.addEventListener(`DOMContentLoaded`,()=>void 0)})();

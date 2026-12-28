@@ -1,74 +1,217 @@
-@import "tailwindcss";
-
-@theme {
-  /* 폰트 — font-base / font-accent / font-number 유틸리티가 생긴다 */
+:root {
+  /* 폰트 — 코드는 'Pretendard'(웹폰트 CDN), Figma 는 로컬 설치 가변 폰트라 패밀리 이름이 'Pretendard Variable'.
+     이름만 다르고 같은 폰트다. Figma 에서 'Pretendard' 로 보이게 하려면 static OTF 9종을 따로 설치하면 된다 */
   --font-base: 'Pretendard', sans-serif;
   --font-accent: 'Libre Caslon Text', serif;   /* 영문 세리프 제목 */
   --font-number: 'Roboto', sans-serif;         /* 표 안 숫자 (한글은 자동으로 base 로 떨어짐) */
 
-  /* 글자 크기 — text-* 유틸리티. --line-height 를 붙이면 줄간격까지 함께 적용된다 */
-  --text-heading-xl: 42px;
-  --text-heading-xl--line-height: 1.23;
-  --text-heading-lg: 28px;
-  --text-heading-lg--line-height: 1.5;
-  --text-heading-md: 22px;
-  --text-heading-md--line-height: 1.5;
-  --text-body-md: 18px;
-  --text-body-md--line-height: 1.5;
-  --text-label-lg: 20px;
-  --text-label-lg--line-height: 1.5;
-  --text-label-xs: 14px;
-  --text-caption: 16px;
-  --text-caption--line-height: 1.5;
+  /* 글자 — 6그룹. font-size: var(--text-body-md); line-height: var(--text-body-md--line-height);
+     줄높이는 전부 4px 배수 px. 굵기는 그룹별 숫자로 컴포넌트가 직접 준다 (Display · Heading 700 / Title · Label 500 / Body · Caption 400)
+     큰 글자는 자간을 살짝 좁힌다 — letter-spacing: var(--text-heading-md--letter-spacing); (없는 단계는 0) */
 
-  /* 브레이크포인트 — mobile: / tablet: / desktop: 변형자가 생긴다 */
-  --breakpoint-mobile: 600px;
-  --breakpoint-tablet: 768px;
-  --breakpoint-tablet-lg: 1024px;
-  --breakpoint-desktop: 1520px;
+  /* Display — 메인 비주얼 */
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 88px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: 56px;
+  --text-display-md--line-height: 68px;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-sm: 48px;
+  --text-display-sm--line-height: 60px;
+  --text-display-sm--letter-spacing: -0.02em;
 
-  /* 원시 색 — 팔레트. 의미 색이 이걸 참조한다 */
-  --color-white: #FFFFFF;
-  --color-black: #000000;
-  --color-gray50: #F8F8F8;
-  --color-gray100: #F0F0F0;
-  --color-gray200: #E4E4E4;
-  --color-gray300: #D8D8D8;
-  --color-gray500: #BEBEBE;
-  --color-gray600: #999999;
-  --color-gray700: #555555;
+  /* Heading — 페이지 · 섹션 · 카드 제목 */
+  --text-heading-xl: 40px;
+  --text-heading-xl--line-height: 52px;
+  --text-heading-xl--letter-spacing: -0.02em;
+  --text-heading-lg: 32px;
+  --text-heading-lg--line-height: 44px;
+  --text-heading-lg--letter-spacing: -0.02em;
+  --text-heading-md: 28px;
+  --text-heading-md--line-height: 40px;
+  --text-heading-md--letter-spacing: -0.02em;
+  --text-heading-sm: 24px;
+  --text-heading-sm--line-height: 32px;
+  --text-heading-sm--letter-spacing: -0.01em;
+  --text-heading-xs: 20px;
+  --text-heading-xs--line-height: 28px;
+  --text-heading-xs--letter-spacing: -0.01em;
 
-  /* 의미 색 — 테마가 이 값만 덮어쓴다. 이름은 고정 */
-  --color-primary: #1F594D;          /* 확정·긍정 액션 */
-  --color-primary-hover: #287363;
-  --color-primary-pressed: #103A31;
-  --color-secondary: #701E20;        /* 삭제·위험 액션 */
-  --color-secondary-hover: #AD3E41;
-  --color-secondary-pressed: #5C0D0F;
-  --color-tertiary: var(--color-white);           /* 취소·목록 등 보조 액션 */
-  --color-tertiary-hover: var(--color-gray100);
+  /* Title — 본문 속 소제목 · 표 머리 · 아코디언 질문 */
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.01em;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.01em;
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+
+  /* Label — 버튼 · 배지 · 탭 같은 한 줄 컨트롤 글자 */
+  --text-label-lg: 18px;
+  --text-label-lg--line-height: 24px;
+  --text-label-md: 16px;
+  --text-label-md--line-height: 24px;
+  --text-label-sm: 14px;
+  --text-label-sm--line-height: 20px;
+  --text-label-xs: 12px;
+  --text-label-xs--line-height: 16px;
+
+  /* Body — 읽는 글 */
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+
+  /* Caption — 날짜 · 메타 · 각주 */
+  --text-caption-md: 13px;
+  --text-caption-md--line-height: 20px;
+  --text-caption-sm: 12px;
+  --text-caption-sm--line-height: 16px;
+
+  /* 간격 — 4px 단위. 이름이 곧 px. margin · padding · gap 에 쓴다
+     Tailwind 매핑(ui-kit-react) : 4=p-1 · 8=p-2 · 12=p-3 · 16=p-4 · 20=p-5 · 24=p-6 · 32=p-8 · 40=p-10 · 48=p-12 · 64=p-16 · 72=p-18 · 80=p-20
+     Tailwind v4 는 간격을 개별 토큰으로 두지 않고 --spacing(0.25rem) 하나로 계산한다 → 리액트에선 p-6 처럼 숫자로 쓰면 되고 이 토큰을 옮길 필요가 없다 */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+
+  /* 브레이크포인트는 변수로 두지 않는다 — 미디어쿼리 안에서 var() 가 안 된다. 1520 · 1024 · 768 · 600 숫자로 쓴다 */
+
+  /* ① 팔레트 — 원시 색. 컴포넌트에서 직접 쓰지 않는다 */
+  --palette-white: #FFFFFF;
+  --palette-black: #000000;
+  --palette-gray-50: #F7F7F8;
+  --palette-gray-100: #EEEEF0;
+  --palette-gray-200: #DEDEE2;
+  --palette-gray-300: #C4C4CA;
+  --palette-gray-400: #9A9AA2;
+  --palette-gray-500: #6B6B73;
+  --palette-gray-600: #55555C;
+  --palette-gray-700: #404046;
+  --palette-gray-800: #2B2B30;
+  --palette-gray-900: #18181B;
+  --palette-blue-50: #EFF6FF;
+  --palette-blue-100: #DBEAFE;
+  --palette-blue-200: #BFDBFE;
+  --palette-blue-300: #93C5FD;
+  --palette-blue-400: #60A5FA;
+  --palette-blue-500: #2563EB;
+  --palette-blue-600: #1D4ED8;
+  --palette-blue-700: #1E40AF;
+  --palette-blue-800: #1E3A8A;
+  --palette-blue-900: #172554;
+  --palette-red-50: #FEF3F2;
+  --palette-red-600: #D92D20;
+  --palette-green-50: #ECFDF3;
+  --palette-green-600: #079455;
+  --palette-amber-50: #FFFAEB;
+  --palette-amber-600: #DC6803;
+  --palette-wine-700: #7D2433;
+  --palette-cobalt-700: #1353AB;
+  --palette-forest-700: #006737;
+  --palette-magenta-700: #9C0187;
+  --palette-amber-700: #B44F06;
+  --palette-violet-700: #6F00A2;
+
+  /* ② 시맨틱 — 액션. 테마는 primary 계열만 덮어쓰면 브랜드 색이 된다 */
+  --color-primary: var(--palette-blue-500);           /* 확정 · 긍정 액션 */
+  --color-primary-hover: var(--palette-blue-600);
+  --color-primary-pressed: var(--palette-blue-700);
+  --color-secondary: var(--palette-gray-800);         /* 위험 · 삭제 액션 */
+  --color-secondary-hover: var(--palette-gray-700);
+  --color-secondary-pressed: var(--palette-gray-900);
+  --color-tertiary: var(--palette-white);             /* 취소 · 목록 등 보조 액션 */
+  --color-tertiary-hover: var(--palette-gray-100);
   --color-tertiary-pressed: var(--color-primary);
 
-  --color-title1: #000000;
-  --color-title2: #0D4238;
-  --color-body: #555555;
-  --color-muted: #8E8C87;
-  --color-line: #E9E9E9;
-  --color-line-table: var(--color-gray300);
-  --color-danger: #FF0000;
-  --color-icon-download: #597D75;
+  /* 시맨틱 — 중립 단계 (컴포넌트가 이름으로 쓰는 gray) */
+  --color-white: var(--palette-white);
+  --color-black: var(--palette-black);
+  --color-gray50: var(--palette-gray-50);
+  --color-gray100: var(--palette-gray-100);
+  --color-gray200: var(--palette-gray-200);
+  --color-gray300: var(--palette-gray-300);
+  --color-gray500: var(--palette-gray-500);
+  --color-gray600: var(--palette-gray-600);
+  --color-gray700: var(--palette-gray-700);
 
-  /* 모서리 — 테마가 가장 먼저 바꾸는 값. demo 테마는 8px 로 덮는다 */
-  --radius-btn: 0;
-  --radius-input: 0;
-  --radius-check: 4px;
-  --radius-page: 0;    /* 페이지네이션 버튼 — demo 는 999px(원형) */
+  /* 시맨틱 — 글자 · 선 · 면 */
+  --color-title1: var(--palette-gray-900);
+  --color-title2: var(--palette-gray-800);
+  --color-body: var(--palette-gray-700);
+  --color-muted: var(--palette-gray-500);
+  --color-line: var(--palette-gray-200);
+  --color-line-table: var(--palette-gray-300);
+  --color-card-bg: var(--palette-gray-100);
+  --color-card-bg-hover: var(--palette-gray-50);
+  --color-icon-download: var(--palette-gray-600);
 
-  /* 비표준 실측값 — Tailwind 기본 스케일에 없는 크기만 토큰으로 둔다 */
-  --spacing-control-xl: 63px;   /* h-control-xl — 버튼·인풋 최대 높이 */
-  --spacing-tab: 68px;          /* h-tab — 탭 높이 */
+  /* 시맨틱 — 상태. 브랜드와 무관하게 고정 */
+  --color-danger: var(--palette-red-600);             /* 오류 · 필수 표시 */
+  --color-danger-bg: var(--palette-red-50);
+  --color-success: var(--palette-green-600);
+  --color-warning: var(--palette-amber-600);
+  --color-info: var(--palette-blue-600);
+
+  /* 시맨틱 — 비활성. 오류 색과 헷갈리지 않게 전용 토큰 */
+  --color-disabled: var(--palette-gray-200);          /* 배경 */
+  --color-disabled-text: var(--palette-gray-400);     /* 글자 · 아이콘 */
+  --color-disabled-line: var(--palette-gray-300);     /* 테두리 */
+
+  /* 시맨틱 — 배지 6톤. 흰 글자 대비 4.5:1 이상. 다른 분류 색이 필요하면 테마가 덮어쓴다 */
+  --color-badge-wine: var(--palette-wine-700);
+  --color-badge-cobalt: var(--palette-cobalt-700);
+  --color-badge-forest: var(--palette-forest-700);
+  --color-badge-magenta: var(--palette-magenta-700);
+  --color-badge-amber: var(--palette-amber-700);
+  --color-badge-violet: var(--palette-violet-700);
+
+  /* 모서리 단계 — Tailwind v4 와 같은 이름 · 같은 값 (리액트에서 rounded-md 를 그대로 쓴다) */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --radius-full: 9999px;
+
+  /* 모서리 — 컴포넌트마다 따로. 단계를 가리키므로 테마가 「버튼만 둥글게」 를 할 수 있다 */
+  --radius-btn: var(--radius-md);
+  --radius-input: var(--radius-md);
+  --radius-check: var(--radius-sm);
+  --radius-page: var(--radius-md);
+  --radius-badge: var(--radius-sm);
+  --radius-card: var(--radius-lg);
+  --radius-modal: var(--radius-xl);
+  --radius-toast: var(--radius-xl);
+  --radius-calendar: var(--radius-2xl);
+  --radius-calendar-day: var(--radius-full);
+
+  /* 그림자 — Tailwind v4 기본값과 같은 이름 · 같은 값. Select 패널 · Toast 가 var() 로 가리킨다 */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* 크기 토큰 */
+  --spacing-control-xl: 64px;   /* 버튼 · 인풋 최대 높이 */
+  --spacing-tab: 64px;          /* 탭 높이 */
+  --icon-empty-size: 48px;      /* 빈 상태 엠블럼 — 학교 엠블럼을 쓰면 테마가 키운다(예: 160px) */
 }
 
-:root {
-  --empty-icon-url: url("/icons/empty-box.svg");
-}
+/* 아이콘 변수(--icon-download · --icon-empty …)는 여기 두지 않는다 — 기본값은 09번 Icon 문서의 icon.css 의 var() 폴백이 가짐, 프로젝트 교체는 소비 쪽 theme.css */

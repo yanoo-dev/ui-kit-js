@@ -1,0 +1,52 @@
+/* 스토리북 화면 기본 글꼴 · 줄간격 — 키트는 body 를 건드리지 않으므로 여기서만 준다
+   소비 사이트도 보통 body 에 이 정도를 이미 갖고 있다 */
+body {
+  margin: 0;
+  color: var(--color-body);
+  font-family: var(--font-base);
+  line-height: 1.5;
+}
+
+/* 스토리 배치용 — 컴포넌트 여러 개를 나란히 보여줄 때만 쓴다 */
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sb-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.sb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.sb-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.sb-box {
+  width: 400px;
+  max-width: 100%;
+}
+
+.sb-scroll .modal__body {
+  max-height: 320px;
+  overflow-y: auto;
+}
